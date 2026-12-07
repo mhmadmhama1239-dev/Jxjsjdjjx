@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>عرض تفاعلي ثلاثي الأبعاد — جاهز للنشر</title>
+  <title>عرض تفاعلي ثلاثي الأبعاد — مطعم</title>
   <script type="importmap">
     {
       "imports": {
@@ -21,8 +21,8 @@
 
     body {
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      background: #090d16;
-      color: #f8fafc;
+      background: #0d0a09;
+      color: #fafaf9;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -30,7 +30,7 @@
 
     header {
       padding: 16px 20px;
-      background: #111827;
+      background: #1c1917;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       display: flex;
       justify-content: space-between;
@@ -40,13 +40,13 @@
     }
 
     header h1 {
-      font-size: 1.08rem;
-      color: #38bdf8;
+      font-size: 1.1rem;
+      color: #f59e0b;
     }
 
     header span {
       font-size: 0.85rem;
-      color: #94a3b8;
+      color: #a8a29e;
     }
 
     main {
@@ -62,20 +62,50 @@
     .scene-box {
       position: relative;
       width: 100%;
-      height: 62vh;
-      min-height: 360px;
-      max-height: 640px;
+      height: 60vh;
+      min-height: 350px;
+      max-height: 620px;
       border-radius: 18px;
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: radial-gradient(circle at top, #172554, #090d16 80%);
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      background: radial-gradient(circle at top, #451a03, #0c0a09 82%);
     }
 
-    #canvas-3d {
+    #restaurant-canvas {
       width: 100%;
       height: 100%;
       display: block;
       touch-action: none;
+    }
+
+    .dish-banner {
+      background: #1c1917;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .dish-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fbbf24;
+    }
+
+    .dish-desc {
+      font-size: 0.9rem;
+      color: #d6d3d1;
+      margin-top: 2px;
+    }
+
+    .dish-price {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #34d399;
     }
 
     .controls {
@@ -87,8 +117,8 @@
 
     button {
       border: 1px solid rgba(255, 255, 255, 0.14);
-      background: #1e293b;
-      color: #f8fafc;
+      background: #292524;
+      color: #fafaf9;
       padding: 10px 16px;
       border-radius: 10px;
       font-size: 0.92rem;
@@ -98,8 +128,9 @@
     }
 
     button:hover {
-      background: #0284c7;
-      border-color: #38bdf8;
+      background: #d97706;
+      border-color: #fbbf24;
+      color: #fff;
     }
 
     button:active {
@@ -109,31 +140,39 @@
     .hint {
       text-align: center;
       font-size: 0.85rem;
-      color: #94a3b8;
+      color: #a8a29e;
     }
   </style>
 </head>
 <body>
   <header>
-    <h1>مشهد تفاعلي ثلاثي الأبعاد</h1>
+    <h1>عرض تقديم الأطباق ثلاثي الأبعاد — للمطاعم</h1>
     <span>اسحب للتدوير • قرّب بإصبعين للتكبير</span>
   </header>
 
   <main>
-    <div class="scene-box" id="scene-container">
-      <canvas id="canvas-3d"></canvas>
+    <div class="scene-box" id="restaurant-container">
+      <canvas id="restaurant-canvas"></canvas>
+    </div>
+
+    <div class="dish-banner">
+      <div>
+        <div class="dish-title" id="dish-name">طبق الشيف المميز — عرض الطاولة</div>
+        <div class="dish-desc" id="dish-desc">معاينة تفاعلية لطبق التقديم فوق قاعدة الطعام مع إضاءة قابلة للتبديل.</div>
+      </div>
+      <div class="dish-price" id="dish-price">عرض خاص</div>
     </div>
 
     <div class="controls">
+      <button type="button" id="next-dish">تبديل الطبق / العرض</button>
       <button type="button" id="toggle-rotate">إيقاف / تشغيل الدوران</button>
-      <button type="button" id="toggle-wireframe">عرض الشبكة (Wireframe)</button>
-      <button type="button" id="cycle-light">تغيير الإضاءة</button>
-      <button type="button" id="reset-camera">إعادة ضبط الكاميرا</button>
+      <button type="button" id="cycle-ambiance">إضاءة الصالة</button>
+      <button type="button" id="reset-cam">إعادة ضبط الزاوية</button>
       <button type="button" id="fullscreen-btn">ملء الشاشة</button>
     </div>
 
     <p class="hint">
-      هذا الملف يعمل بالكامل وحده داخل المتصفح دون الحاجة لأي ملفات خارجية إضافية.
+      نموذج تفاعلي جاهز للنشر على GitHub Pages وقابل لتخصيص الأسماء والأسعار والألوان حسب هوية المطعم.
     </p>
   </main>
 
@@ -141,8 +180,8 @@
     import * as THREE from 'three';
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
-    const container = document.getElementById('scene-container');
-    const canvas = document.getElementById('canvas-3d');
+    const container = document.getElementById('restaurant-container');
+    const canvas = document.getElementById('restaurant-canvas');
 
     const scene = new THREE.Scene();
 
@@ -152,7 +191,7 @@
       0.1,
       100
     );
-    camera.position.set(3.2, 2.3, 4.2);
+    camera.position.set(3.3, 2.5, 4.3);
 
     const renderer = new THREE.WebGLRenderer({
       canvas,
@@ -165,73 +204,124 @@
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.autoRotate = true;
-    controls.autoRotateSpeed = 1.6;
+    controls.autoRotateSpeed = 1.5;
 
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.85);
+    const ambientLight = new THREE.AmbientLight(0xfff7ed, 0.9);
     scene.add(ambientLight);
 
-    const mainLight = new THREE.DirectionalLight(0x38bdf8, 1.9);
-    mainLight.position.set(4, 6, 4);
-    scene.add(mainLight);
+    const warmSpot = new THREE.DirectionalLight(0xfbbf24, 2.0);
+    warmSpot.position.set(4, 6, 4);
+    scene.add(warmSpot);
 
-    const accentLight = new THREE.DirectionalLight(0xa855f7, 1.2);
-    accentLight.position.set(-4, 2, -4);
-    scene.add(accentLight);
+    const sideFill = new THREE.DirectionalLight(0xfb7185, 0.9);
+    sideFill.position.set(-4, 2, -4);
+    scene.add(sideFill);
 
-    const group = new THREE.Group();
+    const tableGroup = new THREE.Group();
 
-    const baseMesh = new THREE.Mesh(
-      new THREE.CylinderGeometry(1.5, 1.65, 0.25, 48),
+    // قاعدة الطاولة
+    const tableTop = new THREE.Mesh(
+      new THREE.CylinderGeometry(1.75, 1.75, 0.18, 48),
       new THREE.MeshStandardMaterial({
-        color: 0x1e293b,
-        metalness: 0.35,
-        roughness: 0.4
+        color: 0x292524,
+        metalness: 0.25,
+        roughness: 0.45
       })
     );
-    baseMesh.position.y = -0.7;
-    group.add(baseMesh);
+    tableTop.position.y = -0.65;
+    tableGroup.add(tableTop);
 
-    const heroMaterial = new THREE.MeshStandardMaterial({
-      color: 0x38bdf8,
-      metalness: 0.45,
-      roughness: 0.25,
-      wireframe: false
+    // طبق التقديم
+    const plateMesh = new THREE.Mesh(
+      new THREE.CylinderGeometry(1.15, 0.9, 0.12, 48),
+      new THREE.MeshStandardMaterial({
+        color: 0xf5f5f4,
+        metalness: 0.1,
+        roughness: 0.25
+      })
+    );
+    plateMesh.position.y = -0.48;
+    tableGroup.add(plateMesh);
+
+    // عنصر العرض الرئيسي فوق الطبق (قابل للتبديل بين 3 أنماط)
+    const centerpieceMat = new THREE.MeshStandardMaterial({
+      color: 0xf59e0b,
+      metalness: 0.3,
+      roughness: 0.3
     });
 
-    const heroMesh = new THREE.Mesh(
-      new THREE.TorusKnotGeometry(0.7, 0.22, 128, 24),
-      heroMaterial
-    );
-    heroMesh.position.y = 0.55;
-    group.add(heroMesh);
-
-    scene.add(group);
-
-    const lightPresets = [
-      { mainColor: 0x38bdf8, mainIntensity: 1.9, accentColor: 0xa855f7 },
-      { mainColor: 0xf59e0b, mainIntensity: 2.1, accentColor: 0x38bdf8 },
-      { mainColor: 0x34d399, mainIntensity: 1.8, accentColor: 0x60a5fa }
+    const geometries = [
+      new THREE.TorusKnotGeometry(0.45, 0.16, 110, 20),
+      new THREE.DodecahedronGeometry(0.58, 0),
+      new THREE.ConeGeometry(0.62, 1.1, 32)
     ];
-    let lightIdx = 0;
+
+    const centerpieceMesh = new THREE.Mesh(geometries[0], centerpieceMat);
+    centerpieceMesh.position.y = 0.25;
+    tableGroup.add(centerpieceMesh);
+
+    scene.add(tableGroup);
+
+    const dishes = [
+      {
+        name: 'طبق الشيف المميز — عرض الطاولة',
+        desc: 'معاينة تفاعلية لطبق التقديم فوق قاعدة الطعام مع إضاءة قابلة للتبديل.',
+        price: 'عرض خاص',
+        color: 0xf59e0b,
+        geoIndex: 0
+      },
+      {
+        name: 'وجبة العائلة والضيافة',
+        desc: 'نموذج عرض مناسب لقوائم الأطباق الرئيسية والعروض الموسمية.',
+        price: 'قائمة اليوم',
+        color: 0xef4444,
+        geoIndex: 1
+      },
+      {
+        name: 'ركن الحلويات والمشروبات',
+        desc: 'عرض تقديمي خفيف وسريع التصفح للزبائن على الهاتف.',
+        price: 'جديد المطعم',
+        color: 0x10b981,
+        geoIndex: 2
+      }
+    ];
+
+    let dishIndex = 0;
+    const dishNameEl = document.getElementById('dish-name');
+    const dishDescEl = document.getElementById('dish-desc');
+    const dishPriceEl = document.getElementById('dish-price');
+
+    document.getElementById('next-dish').addEventListener('click', () => {
+      dishIndex = (dishIndex + 1) % dishes.length;
+      const item = dishes[dishIndex];
+      centerpieceMesh.geometry = geometries[item.geoIndex];
+      centerpieceMat.color.setHex(item.color);
+      dishNameEl.textContent = item.name;
+      dishDescEl.textContent = item.desc;
+      dishPriceEl.textContent = item.price;
+    });
 
     document.getElementById('toggle-rotate').addEventListener('click', () => {
       controls.autoRotate = !controls.autoRotate;
     });
 
-    document.getElementById('toggle-wireframe').addEventListener('click', () => {
-      heroMaterial.wireframe = !heroMaterial.wireframe;
+    const ambiances = [
+      { warmColor: 0xfbbf24, warmIntensity: 2.0, sideColor: 0xfb7185 },
+      { warmColor: 0xfde68a, warmIntensity: 2.3, sideColor: 0x38bdf8 },
+      { warmColor: 0xf97316, warmIntensity: 1.9, sideColor: 0xa855f7 }
+    ];
+    let ambIndex = 0;
+
+    document.getElementById('cycle-ambiance').addEventListener('click', () => {
+      ambIndex = (ambIndex + 1) % ambiances.length;
+      const amb = ambiances[ambIndex];
+      warmSpot.color.setHex(amb.warmColor);
+      warmSpot.intensity = amb.warmIntensity;
+      sideFill.color.setHex(amb.sideColor);
     });
 
-    document.getElementById('cycle-light').addEventListener('click', () => {
-      lightIdx = (lightIdx + 1) % lightPresets.length;
-      const preset = lightPresets[lightIdx];
-      mainLight.color.setHex(preset.mainColor);
-      mainLight.intensity = preset.mainIntensity;
-      accentLight.color.setHex(preset.accentColor);
-    });
-
-    document.getElementById('reset-camera').addEventListener('click', () => {
-      camera.position.set(3.2, 2.3, 4.2);
+    document.getElementById('reset-cam').addEventListener('click', () => {
+      camera.position.set(3.3, 2.5, 4.3);
       controls.target.set(0, 0, 0);
       controls.update();
     });
@@ -257,7 +347,7 @@
 
     function animate() {
       requestAnimationFrame(animate);
-      heroMesh.rotation.y += 0.008;
+      centerpieceMesh.rotation.y += 0.008;
       controls.update();
       renderer.render(scene, camera);
     }
