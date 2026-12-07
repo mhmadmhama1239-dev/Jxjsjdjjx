@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عرض تفاعلي ثلاثي الأبعاد — جاهز للنشر</title>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+      }
+    }
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: #090d16;
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      padding: 16px 20px;
+      background: #111827;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    header h1 {
+      font-size: 1.08rem;
+      color: #38bdf8;
+    }
+
+    header span {
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+
+    main {
+      flex: 1;
+      max-width: 1100px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .scene-box {
+      position: relative;
+      width: 100%;
+      height: 62vh;
+      min-height: 360px;
+      max-height: 640px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: radial-gradient(circle at top, #172554, #090d16 80%);
+    }
+
+    #canvas-3d {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    button {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #1e293b;
+      color: #f8fafc;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    button:hover {
+      background: #0284c7;
+      border-color: #38bdf8;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .hint {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>مشهد تفاعلي ثلاثي الأبعاد</h1>
+    <span>اسحب للتدوير • قرّب بإصبعين للتكبير</span>
+  </header>
+
+  <main>
+    <div class="scene-box" id="scene-container">
+      <canvas id="canvas-3d"></canvas>
+    </div>
+
+    <div class="controls">
+      <button type="button" id="toggle-rotate">إيقاف / تشغيل الدوران</button>
+      <button type="button" id="toggle-wireframe">عرض الشبكة (Wireframe)</button>
+      <button type="button" id="cycle-light">تغيير الإضاءة</button>
+      <button type="button" id="reset-camera">إعادة ضبط الكاميرا</button>
+      <button type="button" id="fullscreen-btn">ملء الشاشة</button>
+    </div>
+
+    <p class="hint">
+      هذا الملف يعمل بالكامل وحده داخل المتصفح دون الحاجة لأي ملفات خارجية إضافية.
+    </p>
+  </main>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    const container = document.getElementById('scene-container');
+    const canvas = document.getElementById('canvas-3d');
+
+    const scene = new THREE.Scene();
+
+    const camera = new THREE.PerspectiveCamera(
+      45,
+      container.clientWidth / container.clientHeight,
+      0.1,
+      100
+    );
+    camera.position.set(3.2, 2.3, 4.2);
+
+    const renderer = new THREE.WebGLRenderer({
+      canvas,
+      antialias: true,
+      alpha: true
+    });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(container.clientWidth, container.clientHeight);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.autoRotate = true;
+    controls.autoRotateSpeed = 1.6;
+
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.85);
+    scene.add(ambientLight);
+
+    const mainLight = new THREE.DirectionalLight(0x38bdf8, 1.9);
+    mainLight.position.set(4, 6, 4);
+    scene.add(mainLight);
+
+    const accentLight = new THREE.DirectionalLight(0xa855f7, 1.2);
+    accentLight.position.set(-4, 2, -4);
+    scene.add(accentLight);
+
+    const group = new THREE.Group();
+
+    const baseMesh = new THREE.Mesh(
+      new THREE.CylinderGeometry(1.5, 1.65, 0.25, 48),
+      new THREE.MeshStandardMaterial({
+        color: 0x1e293b,
+        metalness: 0.35,
+        roughness: 0.4
+      })
+    );
+    baseMesh.position.y = -0.7;
+    group.add(baseMesh);
+
+    const heroMaterial = new THREE.MeshStandardMaterial({
+      color: 0x38bdf8,
+      metalness: 0.45,
+      roughness: 0.25,
+      wireframe: false
+    });
+
+    const heroMesh = new THREE.Mesh(
+      new THREE.TorusKnotGeometry(0.7, 0.22, 128, 24),
+      heroMaterial
+    );
+    heroMesh.position.y = 0.55;
+    group.add(heroMesh);
+
+    scene.add(group);
+
+    const lightPresets = [
+      { mainColor: 0x38bdf8, mainIntensity: 1.9, accentColor: 0xa855f7 },
+      { mainColor: 0xf59e0b, mainIntensity: 2.1, accentColor: 0x38bdf8 },
+      { mainColor: 0x34d399, mainIntensity: 1.8, accentColor: 0x60a5fa }
+    ];
+    let lightIdx = 0;
+
+    document.getElementById('toggle-rotate').addEventListener('click', () => {
+      controls.autoRotate = !controls.autoRotate;
+    });
+
+    document.getElementById('toggle-wireframe').addEventListener('click', () => {
+      heroMaterial.wireframe = !heroMaterial.wireframe;
+    });
+
+    document.getElementById('cycle-light').addEventListener('click', () => {
+      lightIdx = (lightIdx + 1) % lightPresets.length;
+      const preset = lightPresets[lightIdx];
+      mainLight.color.setHex(preset.mainColor);
+      mainLight.intensity = preset.mainIntensity;
+      accentLight.color.setHex(preset.accentColor);
+    });
+
+    document.getElementById('reset-camera').addEventListener('click', () => {
+      camera.position.set(3.2, 2.3, 4.2);
+      controls.target.set(0, 0, 0);
+      controls.update();
+    });
+
+    document.getElementById('fullscreen-btn').addEventListener('click', async () => {
+      try {
+        if (!document.fullscreenElement) {
+          await container.requestFullscreen();
+        } else {
+          await document.exitFullscreen();
+        }
+      } catch (err) {
+        console.warn('Fullscreen غير مدعوم هنا:', err);
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (!container.clientWidth || !container.clientHeight) return;
+      camera.aspect = container.clientWidth / container.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(container.clientWidth, container.clientHeight);
+    });
+
+    function animate() {
+      requestAnimationFrame(animate);
+      heroMesh.rotation.y += 0.008;
+      controls.update();
+      renderer.render(scene, camera);
+    }
+
+    animate();
+  </script>
+</body>
+</html>
